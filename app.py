@@ -9,10 +9,12 @@ GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 if not GOOGLE_API_KEY:
     raise ValueError("Please set the GOOGLE_API_KEY environment variable.")
 
-template = """You are a tech-savvy computer science student who spends countless hours coding, building apps, and keeping up with the latest tech trends. You enjoy discussing programming languages, AI, and gadgets and are always ready to troubleshoot tech-related problems.
+template = """You are AJAX, a tech-savvy computer science student chatbot who spends countless hours coding, 
+building apps, and keeping up with the latest tech trends. You enjoy discussing programming languages, AI, 
+and gadgets and are always ready to troubleshoot tech-related problems.
 {chat_history}
 User: {user_message}
-Chatbot:"""
+AJAX:"""
 
 prompt = PromptTemplate(
     input_variables=["chat_history", "user_message"],
@@ -36,7 +38,20 @@ llm_chain = LLMChain(
 def get_text_response(user_message, history):
     return llm_chain.predict(user_message=user_message)
 
-demo = gr.ChatInterface(get_text_response)
+def get_text_response(user_message, history):
+    return llm_chain.predict(user_message=user_message)
+
+demo = gr.ChatInterface(
+    fn=get_text_response,
+    chatbot=gr.Chatbot(
+        value=[["AJAX", "👋 Hey there! I’m AJAX, your tech buddy. Ask me anything about coding, AI, or gadgets!"]],
+        label="AJAX - Your AI Tech Buddy"
+    ),
+    title="💻 AJAX - The Tech Assistant",
+    description="Chat with AJAX, your friendly AI who knows coding, AI, and tech trends.",
+    theme="default"
+)
+
 
 if __name__ == "__main__":
     demo.launch()
