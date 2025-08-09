@@ -23,8 +23,7 @@ memory = ConversationBufferMemory(memory_key="chat_history")
 
 # Use Gemini instead of OpenAI
 llm_chain = LLMChain(
-    llm=ChatGoogleGenerativeAI(
-        model="gemini-1.5-pro",
+   llm = ChatGoogleGenerativeAI(model="gemini-1.5-flash"),
         temperature=0.5,
         google_api_key=GOOGLE_API_KEY
     ),
