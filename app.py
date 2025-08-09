@@ -15,7 +15,7 @@ User: {user_message}
 Chatbot:"""
 
 prompt = PromptTemplate(
-    input_variables=["chat_history", "user_message"], 
+    input_variables=["chat_history", "user_message"],
     template=template
 )
 
@@ -23,7 +23,8 @@ memory = ConversationBufferMemory(memory_key="chat_history")
 
 # Use Gemini instead of OpenAI
 llm_chain = LLMChain(
-   llm = ChatGoogleGenerativeAI(model="gemini-1.5-flash"),
+    llm=ChatGoogleGenerativeAI(
+        model="gemini-1.5-flash",
         temperature=0.5,
         google_api_key=GOOGLE_API_KEY
     ),
@@ -38,4 +39,4 @@ def get_text_response(user_message, history):
 demo = gr.ChatInterface(get_text_response)
 
 if __name__ == "__main__":
-    demo.launch() 
+    demo.launch()
